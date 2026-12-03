@@ -16,7 +16,7 @@ class SamenwerkfunctionaliteitHttpSecurityConfig : HttpSecurityConfigurer {
             http
                 .authorizeHttpRequests { requests ->
                     requests
-                        .requestMatchers("api/v1/samenwerkfunctionaliteit/**")
+                        .requestMatchers("/api/v1/samenwerkfunctionaliteit/**")
                         .hasAnyAuthority(ADMIN, USER)
                 }
         } catch (e: Exception) {
