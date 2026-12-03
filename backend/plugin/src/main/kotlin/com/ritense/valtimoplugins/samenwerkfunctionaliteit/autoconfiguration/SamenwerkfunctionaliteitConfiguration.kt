@@ -16,13 +16,11 @@
 
 package com.ritense.valtimoplugins.samenwerkfunctionaliteit.autoconfiguration
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.document.service.impl.JsonSchemaDocumentService
 import com.ritense.plugin.service.PluginService
 import com.ritense.processdocument.service.ProcessDocumentService
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.client.DefaultSamenwerkfunctionaliteitClient
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.client.SamenwerkfunctionaliteitClient
-import com.ritense.valtimoplugins.samenwerkfunctionaliteit.controller.SamenwerkfunctionaliteitPluginController
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.plugin.SamenwerkfunctionaliteitPluginFactory
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.resolver.SamenwerkfunctionaliteitValueResolverFactory
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.service.DefaultOperatonService
@@ -33,6 +31,7 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.service.Samenwerkfunc
 import org.springframework.boot.autoconfigure.AutoConfiguration
 import org.springframework.context.annotation.Bean
 import org.springframework.web.client.RestClient
+import tools.jackson.databind.ObjectMapper
 
 @AutoConfiguration
 class SamenwerkfunctionaliteitConfiguration {
