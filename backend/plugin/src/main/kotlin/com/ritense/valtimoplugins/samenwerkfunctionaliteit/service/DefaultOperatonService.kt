@@ -1,9 +1,10 @@
 package com.ritense.valtimoplugins.samenwerkfunctionaliteit.service
 
-import com.fasterxml.jackson.databind.JsonNode
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.ritense.valtimo.contract.json.LegacyJsonNodes
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.stereotype.Service
+import tools.jackson.databind.JsonNode
+import tools.jackson.databind.ObjectMapper
 
 @Service
 class DefaultOperatonService(
@@ -15,6 +16,6 @@ class DefaultOperatonService(
         result: T,
     ) {
         val resultToJson = objectMapper.valueToTree<JsonNode>(result)
-        execution.setVariable(resultPvName, resultToJson)
+        execution.setVariable(resultPvName, LegacyJsonNodes.toJackson2(resultToJson))
     }
 }

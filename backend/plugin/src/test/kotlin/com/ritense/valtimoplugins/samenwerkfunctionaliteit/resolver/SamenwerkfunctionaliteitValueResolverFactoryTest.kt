@@ -1,8 +1,5 @@
 package com.ritense.valtimoplugins.samenwerkfunctionaliteit.resolver
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.ritense.document.domain.impl.JsonDocumentContent
 import com.ritense.document.domain.impl.JsonSchemaDocument
 import com.ritense.document.domain.impl.JsonSchemaDocumentId
@@ -32,6 +29,8 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.operaton.bpm.engine.delegate.VariableScope
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.net.URI
 import java.time.OffsetDateTime
 import java.util.UUID
@@ -50,7 +49,7 @@ class SamenwerkfunctionaliteitValueResolverFactoryTest {
         processDocumentService = mockk()
         pluginService = mockk()
         documentService = mockk()
-        objectMapper = ObjectMapper().registerKotlinModule().registerModule(JavaTimeModule())
+        objectMapper = jacksonObjectMapper()
 
         factory =
             SamenwerkfunctionaliteitValueResolverFactory(
@@ -76,7 +75,7 @@ class SamenwerkfunctionaliteitValueResolverFactoryTest {
             objectMapper
                 .convertValue(
                     mockSamenwerkingResponse,
-                    object : com.fasterxml.jackson.core.type.TypeReference<Map<String, Any?>>() {},
+                    object : tools.jackson.core.type.TypeReference<Map<String, Any?>>() {},
                 )
         val mockJsonSchemaDocument = mockk<JsonSchemaDocument>()
         val mockDocumentContent =
@@ -130,7 +129,7 @@ class SamenwerkfunctionaliteitValueResolverFactoryTest {
             objectMapper
                 .convertValue(
                     mockActieverzoekResponse,
-                    object : com.fasterxml.jackson.core.type.TypeReference<Map<String, Any?>>() {},
+                    object : tools.jackson.core.type.TypeReference<Map<String, Any?>>() {},
                 )
         val mockJsonSchemaDocument = mockk<JsonSchemaDocument>()
         val mockActieverzoekId = UUID.randomUUID()
