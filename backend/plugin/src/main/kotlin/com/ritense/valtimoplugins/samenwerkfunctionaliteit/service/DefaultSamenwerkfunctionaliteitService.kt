@@ -148,6 +148,7 @@ class DefaultSamenwerkfunctionaliteitService(
         until: ZonedDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        amount: Int?,
     ): Page<List<Notificatie>> {
         val response =
             samenwerkfunctionaliteitClient
@@ -156,6 +157,7 @@ class DefaultSamenwerkfunctionaliteitService(
                     until = until,
                     properties = properties,
                     pageNumber = pageNumber,
+                    amount = amount,
                 )
 
         val notificaties =

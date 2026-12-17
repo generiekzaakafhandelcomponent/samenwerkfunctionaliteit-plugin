@@ -87,6 +87,7 @@ interface SamenwerkfunctionaliteitService {
         until: ZonedDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        amount: Int? = null
     ): Page<List<Notificatie>>
 
     fun getAllNotificaties(

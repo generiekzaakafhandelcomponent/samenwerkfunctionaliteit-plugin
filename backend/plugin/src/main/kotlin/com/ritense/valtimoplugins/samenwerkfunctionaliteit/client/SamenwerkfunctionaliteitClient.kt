@@ -90,6 +90,7 @@ interface SamenwerkfunctionaliteitClient {
         until: ZonedDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        amount: Int? = null
     ): PagedNotificatieGetResponse
 
     fun getAllNotificaties(
