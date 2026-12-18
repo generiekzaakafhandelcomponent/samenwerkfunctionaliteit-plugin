@@ -2,6 +2,11 @@
 
 Overzicht van wijzigingen per versie van de Samenwerkfunctionaliteit-plugin.
 
+## 0.2.9
+
+- ZonedDateTime aangepast naar OffsetDateTime voor getNotificaties. ZonedDateTime wordt niet altijd goed opgepakt door de API, OffsetDateTime zou dit moeten oplossen.
+- Optie toegevoegd aan getNotificaties service-functie om items per pagina te bepalen. 
+
 ## 0.2.2
 
 Ondersteuning voor Valtimo 13.48.0.
