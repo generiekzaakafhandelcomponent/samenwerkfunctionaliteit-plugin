@@ -7,6 +7,7 @@ on:
     branches:
       - v12
       - main
+      - release/0.x
 
 jobs:
   # -------------------------------------------------------------
@@ -64,10 +65,17 @@ jobs:
       - run: npm run build --workspace=projects/${{ matrix.value }}
         working-directory: frontend
 
+      # Only main may move the "latest" dist-tag. A release from a maintenance branch (an older
+      # Valtimo line) gets a dist-tag named after the branch (release/0.x -> release-0-x),
+      # so `npm install` without a version keeps resolving to the newest major.
       - name: Publish
         run: |
           PUBLISH_PATH=$(node -e "const p=require('path'); const d=require('./projects/${{ matrix.value }}/ng-package.json').dest; console.log(p.normalize(p.join('projects/${{ matrix.value }}', d)))")
-          npm publish "$PUBLISH_PATH" --access public
+          if [[ "$GITHUB_REF_NAME" == "main" ]]; then
+            npm publish "$PUBLISH_PATH" --access public
+          else
+            npm publish "$PUBLISH_PATH" --access public --tag "$(echo "$GITHUB_REF_NAME" | tr '/.' '--')"
+          fi
         working-directory: frontend
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPMJS_SECRET }}
