@@ -28,7 +28,7 @@ import org.springframework.web.util.UriBuilder
 import org.springframework.web.util.UriComponentsBuilder
 import org.springframework.web.util.UriUtils
 import java.nio.charset.StandardCharsets
-import java.time.ZonedDateTime
+import java.time.OffsetDateTime
 import java.util.UUID
 import kotlin.jvm.java
 
@@ -271,10 +271,11 @@ class DefaultSamenwerkfunctionaliteitClient(
     }
 
     override fun getNotificaties(
-        from: ZonedDateTime,
-        until: ZonedDateTime,
+        from: OffsetDateTime,
+        until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        pageSize: Int?,
     ): PagedNotificatieGetResponse {
         val uri =
             UriComponentsBuilder
@@ -286,7 +287,11 @@ class DefaultSamenwerkfunctionaliteitClient(
                     encodeQueryParam(EVENTDATUMTIJD_UNTIL_PARAM),
                     encodeQueryParam(until.toString()),
                 ).queryParam(NOTIFICATIES_PAGE_PARAM, pageNumber)
-                .build(IS_ALREADY_ENCODED)
+                .apply {
+                    if (pageSize != null) {
+                        queryParam(NotificatiesQueryParam.AANTAL.paramName, pageSize)
+                    }
+                }.build(IS_ALREADY_ENCODED)
                 .toUri()
 
         try {

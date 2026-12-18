@@ -14,7 +14,7 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.dto.UpdateActieverzoe
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.SamenwerkfunctionaliteitProperties
 import org.springframework.http.ResponseEntity
 import org.springframework.web.multipart.MultipartFile
-import java.time.ZonedDateTime
+import java.time.OffsetDateTime
 import java.util.UUID
 
 interface SamenwerkfunctionaliteitClient {
@@ -86,10 +86,11 @@ interface SamenwerkfunctionaliteitClient {
     ): NotificatieGetResponse
 
     fun getNotificaties(
-        from: ZonedDateTime,
-        until: ZonedDateTime,
+        from: OffsetDateTime,
+        until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        pageSize: Int? = null
     ): PagedNotificatieGetResponse
 
     fun getAllNotificaties(
