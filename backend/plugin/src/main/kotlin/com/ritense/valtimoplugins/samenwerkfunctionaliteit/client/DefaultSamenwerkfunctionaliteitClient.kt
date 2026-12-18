@@ -28,7 +28,7 @@ import org.springframework.web.util.UriBuilder
 import org.springframework.web.util.UriComponentsBuilder
 import org.springframework.web.util.UriUtils
 import java.nio.charset.StandardCharsets
-import java.time.ZonedDateTime
+import java.time.OffsetDateTime
 import java.util.UUID
 import kotlin.jvm.java
 
@@ -271,10 +271,11 @@ class DefaultSamenwerkfunctionaliteitClient(
     }
 
     override fun getNotificaties(
-        from: ZonedDateTime,
-        until: ZonedDateTime,
+        from: OffsetDateTime,
+        until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        pageSize: Int?,
     ): PagedNotificatieGetResponse {
         val uri =
             UriComponentsBuilder
@@ -285,8 +286,12 @@ class DefaultSamenwerkfunctionaliteitClient(
                 ).queryParam(
                     encodeQueryParam(EVENTDATUMTIJD_UNTIL_PARAM),
                     encodeQueryParam(until.toString()),
-                ).queryParam(NOTIFICATIES_PAGE_PARAM, pageNumber)
-                .build(IS_ALREADY_ENCODED)
+                ).queryParam(NotificatiesQueryParam.PAGINA.paramName, pageNumber)
+                .apply {
+                    if (pageSize != null) {
+                        queryParam(NotificatiesQueryParam.AANTAL.paramName, pageSize)
+                    }
+                }.build(IS_ALREADY_ENCODED)
                 .toUri()
 
         try {
@@ -426,7 +431,6 @@ class DefaultSamenwerkfunctionaliteitClient(
         private const val NOTIFICATIES_ENDPOINT = "v5/notificaties"
         private const val EVENTDATUMTIJD_FROM_PARAM = "eventDatumTijd[gt]"
         private const val EVENTDATUMTIJD_UNTIL_PARAM = "eventDatumTijd[lte]"
-        private const val NOTIFICATIES_PAGE_PARAM = "page"
         private const val SWF_SAMENWERKING_PATH = "v5/samenwerkingen"
         private const val SWF_ACTIEVERZOEK_PATH = "v5/actieverzoeken"
         private const val SWF_DOCUMENTEN_PATH = "v5/documenten"

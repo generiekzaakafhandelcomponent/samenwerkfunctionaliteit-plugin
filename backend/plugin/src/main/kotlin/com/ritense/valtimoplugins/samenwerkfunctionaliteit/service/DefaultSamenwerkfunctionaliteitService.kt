@@ -18,7 +18,7 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Page
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.SamenwerkfunctionaliteitProperties
 import org.springframework.http.ResponseEntity
 import org.springframework.web.multipart.MultipartFile
-import java.time.ZonedDateTime
+import java.time.OffsetDateTime
 import java.util.UUID
 
 class DefaultSamenwerkfunctionaliteitService(
@@ -144,10 +144,11 @@ class DefaultSamenwerkfunctionaliteitService(
             ?: emptyList()
 
     override fun getNotificaties(
-        from: ZonedDateTime,
-        until: ZonedDateTime,
+        from: OffsetDateTime,
+        until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
+        pageSize: Int?,
     ): Page<List<Notificatie>> {
         val response =
             samenwerkfunctionaliteitClient
@@ -156,6 +157,7 @@ class DefaultSamenwerkfunctionaliteitService(
                     until = until,
                     properties = properties,
                     pageNumber = pageNumber,
+                    pageSize = pageSize,
                 )
 
         val notificaties =
