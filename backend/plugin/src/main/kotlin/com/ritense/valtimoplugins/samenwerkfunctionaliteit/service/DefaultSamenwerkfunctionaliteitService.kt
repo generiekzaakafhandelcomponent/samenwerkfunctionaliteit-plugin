@@ -16,8 +16,10 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Document
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Notificatie
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Page
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.SamenwerkfunctionaliteitProperties
+import org.assertj.core.data.Offset
 import org.springframework.http.ResponseEntity
 import org.springframework.web.multipart.MultipartFile
+import java.time.OffsetDateTime
 import java.time.ZonedDateTime
 import java.util.UUID
 
@@ -144,8 +146,8 @@ class DefaultSamenwerkfunctionaliteitService(
             ?: emptyList()
 
     override fun getNotificaties(
-        from: ZonedDateTime,
-        until: ZonedDateTime,
+        from: OffsetDateTime,
+        until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
         amount: Int?,
