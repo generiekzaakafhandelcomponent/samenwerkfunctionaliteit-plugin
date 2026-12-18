@@ -2,13 +2,13 @@ package com.ritense.valtimoplugins.samenwerkfunctionaliteit.model
 
 import com.fasterxml.jackson.annotation.JsonInclude
 import com.fasterxml.jackson.annotation.JsonProperty
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
-import com.fasterxml.jackson.module.kotlin.readValue
+import tools.jackson.module.kotlin.jacksonMapperBuilder
+import tools.jackson.module.kotlin.readValue
 
 val mapper =
-    jacksonObjectMapper().apply {
-        setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL)
-    }
+    jacksonMapperBuilder()
+        .changeDefaultPropertyInclusion { it.withValueInclusion(JsonInclude.Include.NON_NULL) }
+        .build()
 
 data class Notificaties(
     val notificaties: List<Notificatie>? = null,

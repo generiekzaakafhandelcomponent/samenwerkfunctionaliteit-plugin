@@ -1,6 +1,5 @@
 package com.ritense.valtimoplugins.samenwerkfunctionaliteit.plugin
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
@@ -13,6 +12,7 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.service.OperatonServi
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.service.SamenwerkfunctionaliteitService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
+import tools.jackson.module.kotlin.jacksonMapperBuilder
 import java.net.URI
 import java.util.UUID
 
@@ -245,6 +245,6 @@ class SamenwerkfunctionaliteitPlugin(
 
     companion object {
         private val logger = KotlinLogging.logger { }
-        private val objectMapper = jacksonObjectMapper().findAndRegisterModules()
+        private val objectMapper = jacksonMapperBuilder().findAndAddModules().build()
     }
 }

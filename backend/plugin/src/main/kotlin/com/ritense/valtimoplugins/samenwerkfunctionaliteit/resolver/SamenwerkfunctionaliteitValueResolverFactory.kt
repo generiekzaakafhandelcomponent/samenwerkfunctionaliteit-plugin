@@ -1,13 +1,12 @@
 package com.ritense.valtimoplugins.samenwerkfunctionaliteit.resolver
 
-import com.fasterxml.jackson.core.JsonPointer
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.document.domain.impl.JsonSchemaDocumentId
 import com.ritense.document.service.impl.JsonSchemaDocumentService
 import com.ritense.plugin.service.PluginConfigurationSearchParameters
 import com.ritense.plugin.service.PluginService
 import com.ritense.processdocument.domain.impl.OperatonProcessInstanceId
 import com.ritense.processdocument.service.ProcessDocumentService
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.config.PLUGIN_KEY
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.SamenwerkfunctionaliteitProperties
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.service.SamenwerkfunctionaliteitService
@@ -18,6 +17,8 @@ import com.ritense.valueresolver.ValueResolverPropertyKey.Companion.VARIABLE_SCO
 import io.github.oshai.kotlinlogging.KotlinLogging
 import javassist.NotFoundException
 import org.operaton.bpm.engine.delegate.VariableScope
+import tools.jackson.core.JsonPointer
+import tools.jackson.databind.ObjectMapper
 import java.util.UUID
 import java.util.function.Function
 
@@ -124,7 +125,7 @@ class SamenwerkfunctionaliteitValueResolverFactory(
 
         return objectMapper.convertValue(
             actieverzoek,
-            object : com.fasterxml.jackson.core.type.TypeReference<Map<String, Any?>>() {},
+            object : tools.jackson.core.type.TypeReference<Map<String, Any?>>() {},
         )
     }
 
@@ -144,7 +145,7 @@ class SamenwerkfunctionaliteitValueResolverFactory(
 
         return objectMapper.convertValue(
             samenwerking,
-            object : com.fasterxml.jackson.core.type.TypeReference<Map<String, Any?>>() {},
+            object : tools.jackson.core.type.TypeReference<Map<String, Any?>>() {},
         )
     }
 
@@ -163,7 +164,7 @@ class SamenwerkfunctionaliteitValueResolverFactory(
                 if (it.isEmpty) {
                     logger.warn { "No value found in document under '$jsonPath'" }
                 }
-            }.map { it.asText("") }
+            }.map { it.asTextLenient("") }
             .orElse("")
     }
 

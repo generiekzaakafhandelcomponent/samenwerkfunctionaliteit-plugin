@@ -1,8 +1,8 @@
 package com.ritense.valtimoplugins.samenwerkfunctionaliteit.controller
 
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.plugin.service.PluginConfigurationSearchParameters
 import com.ritense.plugin.service.PluginService
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.config.FrontendConfig
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.dto.ActieverzoekResponse
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.dto.BerichtResponse
@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 import org.springframework.web.multipart.MultipartFile
+import tools.jackson.databind.node.ObjectNode
 import java.util.UUID
 
 @RestController
@@ -188,7 +189,7 @@ class SamenwerkfunctionaliteitPluginController(
         getSamenwerkfunctionaliteitPluginConfiguration()
             ?.get(name)
             ?.let { node ->
-                if (node.isTextual) node.asText() else null
+                if (node.isString) node.asTextLenient() else null
             }
 
     companion object {

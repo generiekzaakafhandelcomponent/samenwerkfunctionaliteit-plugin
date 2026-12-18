@@ -36,7 +36,7 @@ class SamenwerkfunctionaliteitClientTest {
         // Given
         val mockUriBuilder =
             mockk<UriBuilder> {
-                every { queryParam(any(), any()) } returns this
+                every { queryParam(any<String>(), *anyVararg<Any>()) } returns this
             }
         val name = "paramName"
         val queryValue: String? = null
