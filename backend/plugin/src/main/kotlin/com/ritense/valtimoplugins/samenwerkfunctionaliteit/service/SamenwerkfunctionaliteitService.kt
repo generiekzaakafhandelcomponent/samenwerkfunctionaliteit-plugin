@@ -87,7 +87,7 @@ interface SamenwerkfunctionaliteitService {
         until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
-        amount: Int? = null,
+        pageSize: Int? = null,
     ): Page<List<Notificatie>>
 
     fun getAllNotificaties(

@@ -15,7 +15,6 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Samenwerkfuncti
 import org.springframework.http.ResponseEntity
 import org.springframework.web.multipart.MultipartFile
 import java.time.OffsetDateTime
-import java.time.ZonedDateTime
 import java.util.UUID
 
 interface SamenwerkfunctionaliteitClient {
@@ -91,7 +90,7 @@ interface SamenwerkfunctionaliteitClient {
         until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
-        amount: Int? = null
+        pageSize: Int? = null
     ): PagedNotificatieGetResponse
 
     fun getAllNotificaties(

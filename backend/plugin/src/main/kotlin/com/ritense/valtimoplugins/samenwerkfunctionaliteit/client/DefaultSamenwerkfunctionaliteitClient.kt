@@ -275,7 +275,7 @@ class DefaultSamenwerkfunctionaliteitClient(
         until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
-        amount: Int?,
+        pageSize: Int?,
     ): PagedNotificatieGetResponse {
         val uri =
             UriComponentsBuilder
@@ -288,8 +288,8 @@ class DefaultSamenwerkfunctionaliteitClient(
                     encodeQueryParam(until.toString()),
                 ).queryParam(NOTIFICATIES_PAGE_PARAM, pageNumber)
                 .apply {
-                    if (amount != null) {
-                        queryParam(NotificatiesQueryParam.AANTAL.paramName, amount)
+                    if (pageSize != null) {
+                        queryParam(NotificatiesQueryParam.AANTAL.paramName, pageSize)
                     }
                 }.build(IS_ALREADY_ENCODED)
                 .toUri()

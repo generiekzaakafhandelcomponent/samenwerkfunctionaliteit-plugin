@@ -16,11 +16,9 @@ import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Document
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Notificatie
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.Page
 import com.ritense.valtimoplugins.samenwerkfunctionaliteit.model.SamenwerkfunctionaliteitProperties
-import org.assertj.core.data.Offset
 import org.springframework.http.ResponseEntity
 import org.springframework.web.multipart.MultipartFile
 import java.time.OffsetDateTime
-import java.time.ZonedDateTime
 import java.util.UUID
 
 class DefaultSamenwerkfunctionaliteitService(
@@ -150,7 +148,7 @@ class DefaultSamenwerkfunctionaliteitService(
         until: OffsetDateTime,
         properties: SamenwerkfunctionaliteitProperties,
         pageNumber: Int,
-        amount: Int?,
+        pageSize: Int?,
     ): Page<List<Notificatie>> {
         val response =
             samenwerkfunctionaliteitClient
@@ -159,7 +157,7 @@ class DefaultSamenwerkfunctionaliteitService(
                     until = until,
                     properties = properties,
                     pageNumber = pageNumber,
-                    amount = amount,
+                    pageSize = pageSize,
                 )
 
         val notificaties =
